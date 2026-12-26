@@ -1,0 +1,1 @@
+{"certificates":[{"expires_on":"2026-12-20","name":"legacy-vpn.example.internal","owner":"Network Team"},{"expires_on":"2027-01-15","name":"api.example.internal","owner":"Platform Team"},{"expires_on":"2027-02-09","name":"portal.example.internal","owner":"Application Team"},{"expires_on":"2027-06-30","name":"status.example.internal","owner":"Platform Team"}]}

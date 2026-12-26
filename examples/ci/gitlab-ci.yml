@@ -1,0 +1,14 @@
+# Example GitLab CI snippet for SpecTrail.
+# Copy the job into your .gitlab-ci.yml and adjust the image and stages
+# to match your runner policy.
+
+spectrail-validate:
+  image: python:3.12-slim
+  stage: test
+  script:
+    - python3 tools/validate_specs.py
+    - python3 -m unittest discover -s tests -v
+    - python3 -m unittest discover -s examples/pilot-cert-expiry/tests -v
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
