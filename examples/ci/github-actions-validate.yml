@@ -1,0 +1,29 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate specs
+        run: python3 tools/validate_specs.py
+
+      - name: Run validator tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run pilot tests
+        run: python3 -m unittest discover -s examples/pilot-cert-expiry/tests -v
