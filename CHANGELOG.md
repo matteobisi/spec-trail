@@ -4,6 +4,10 @@ All notable changes to SpecTrail will be documented here.
 
 ## Unreleased
 
+### Added
+
+- MIT licence (`LICENSE`, copyright Matteo Bisi) and public open-source release of the repository (2026-12-29), with README badge banner and private vulnerability reporting route in `SECURITY.md`.
+
 ### Changed
 
 - v0.2 EU-first positioning (2026-12-29): README tagline "European engineering governance for AI-assisted software development" as subtitle, lightweight template identity kept first, explicit "not a compliance management system" scope line.
@@ -12,9 +16,9 @@ All notable changes to SpecTrail will be documented here.
 - Evidence mapping replaced with a compact four-column table (regulatory requirement, SpecTrail control, expected evidence, applicability limit), nine rows.
 - Spec template and workflow gained one applicability and AI prompt line each. Constitution, gates, validator, and tests unchanged.
 
-### Added
+### Added in the v0.1 draft
 
-- Initial v0.1 draft prepared on 2026-12-26. Not released yet.
+- Initial v0.1 draft prepared on 2026-12-26.
 - Vendor-neutral spec-driven development template with risk tiers and human approval gates.
 - Workflow, compliance evidence mapping, and brownfield adoption guidance.
 - Spec and ADR templates.
@@ -25,6 +29,4 @@ All notable changes to SpecTrail will be documented here.
 ### Pending decisions
 
 - Confirm the project name.
-- Decide whether the repository stays private, is shared internally, or is released as open source.
-- Choose a licence before any public release.
 - Approve or revise ADR 0001 and the pilot spec.
