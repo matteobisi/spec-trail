@@ -1,6 +1,11 @@
 # SpecTrail
 
-European engineering governance for AI-assisted software development.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Contributors](https://img.shields.io/github/contributors/matteobisi/spec-trail)](https://github.com/matteobisi/spec-trail/graphs/contributors)
+
+[![Project Status: Early](https://img.shields.io/badge/Project%20Status-Early-blue.svg)](#status-and-licence)
+
+> European engineering governance for AI-assisted software development.
 
 SpecTrail is a lightweight, vendor-neutral template for spec-driven development in European regulated environments. It connects engineering specifications, security and risk decisions, named human accountability, controlled changes, verification, and traceable delivery evidence, in Git and Markdown, independent of any AI vendor, IDE, coding agent, or hosting platform.
 
@@ -96,9 +101,9 @@ GitHub and GitLab review templates are included under `.github/` and `.gitlab/`.
 
 ## Status and licence
 
-Status: **v0.1 draft, not released**.
+Status: **early, v0.2, not yet released**. The project is public and open source, and the template is still being tried and refined, so expect changes.
 
-No licence has been added yet. The repository starts private, and the licence decision is intentionally left open until it is clear whether SpecTrail will remain internal, be shared with a team, or be released as open source. Do not assume reuse rights from the absence of a licence file.
+SpecTrail is released under the [MIT Licence](LICENSE).
 
 ## Inspiration
 
