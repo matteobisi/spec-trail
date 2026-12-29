@@ -126,7 +126,8 @@ Rules:
 - The approver must be a human who read the material being approved.
 - Prompts are not evidence. Specs, diffs, tests, reviews, and release records are evidence.
 - Do not paste secrets, personal data, customer data, or production data into an agent unless the organisation has approved that tool and data use.
-- If an agent proposes a new dependency, supplier, data flow, or permission, treat it as a design decision and record it.
+- If an agent proposes a new dependency, supplier, data flow, or permission, treat it as a design decision and record it. A change to agent permissions is a change like any other: it goes through the same risk tier, approval, and rollback thinking, and the spec records who classified any AI system or model involved.
+- For regulated changes, check the applicability limits in [`compliance.md`](compliance.md) before citing an obligation in a spec: which act applies, to whom, and what evidence the change must produce.
 - Generated text must be edited down to what a reviewer needs. Length is not rigour.
 
 ## Tasks

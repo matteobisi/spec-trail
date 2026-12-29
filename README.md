@@ -1,6 +1,10 @@
 # SpecTrail
 
-SpecTrail is a lightweight, vendor-neutral template for spec-driven development in European regulated environments.
+European engineering governance for AI-assisted software development.
+
+SpecTrail is a lightweight, vendor-neutral template for spec-driven development in European regulated environments. It connects engineering specifications, security and risk decisions, named human accountability, controlled changes, verification, and traceable delivery evidence, in Git and Markdown, independent of any AI vendor, IDE, coding agent, or hosting platform.
+
+Its regulatory references are European Union law. SpecTrail helps teams produce the engineering evidence those obligations call for. It does not make a project, product, or organisation compliant, and it does not replace legal, risk, or security review.
 
 It is not another framework and it does not require a specific AI agent, IDE, hosting platform, or slash-command system. The core is Git, Markdown, named human accountability, and evidence that a reviewer can actually read.
 
@@ -27,12 +31,12 @@ requirement -> risk/decision -> task -> test -> PR/MR approval -> release -> evi
 
 - Teams starting a new project who want a small, durable way of working.
 - Teams using coding agents and wanting human control without heavy ceremony.
-- Organisations that need development evidence for obligations such as NIS2, DORA, or the Cyber Resilience Act.
+- Organisations that need development evidence for obligations such as NIS2, DORA, or the Cyber Resilience Act, or that use AI coding agents under European rules.
 - Existing projects that want to adopt the practice incrementally, starting with the next bounded change.
 
 ## Who it is not for
 
-- Teams looking for a complete project-management system.
+- Teams looking for a complete project-management system, a compliance management system, or a policy engine.
 - Projects that need formal requirements engineering for safety-critical certification.
 - Anyone expecting a template, by itself, to make a product or organisation compliant with a regulation.
 
@@ -75,7 +79,7 @@ A normal spec should fit in one or two pages. If it is much longer, split the ch
 | [`CONTEXT.md`](CONTEXT.md) | Domain, system boundary, data, and dependency context |
 | [`SECURITY.md`](SECURITY.md) | Private vulnerability reporting guidance |
 | [`docs/workflow.md`](docs/workflow.md) | Workflow, gates, roles, and definition of ready and done |
-| [`docs/compliance.md`](docs/compliance.md) | NIS2, DORA, CRA, and GDPR evidence mapping |
+| [`docs/compliance.md`](docs/compliance.md) | EU regulatory references, applicability limits, and evidence mapping (NIS2, DORA, CRA; GDPR and AI Act prompts) |
 | [`docs/adopting-in-existing-projects.md`](docs/adopting-in-existing-projects.md) | Incremental brownfield adoption |
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records |
 | [`docs/specs/`](docs/specs/) | Spec template and guidance |
