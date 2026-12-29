@@ -32,7 +32,7 @@ What problem are we solving, for whom, and why now? Link the issue or request.
 
 ## Security, privacy and compliance impact
 
-Data classification, access control, threats, dependencies or suppliers introduced, regulatory or customer impact, and residual risk. Write "none" only if you checked.
+Data classification, access control, threats, dependencies or suppliers introduced, regulatory or customer impact, and residual risk. Write "none" only if you checked. Which obligation, customer requirement, or internal policy drives this change, and does it introduce or modify an AI system, model, or agent permission?
 
 ## Design
 
