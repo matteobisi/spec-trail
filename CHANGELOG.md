@@ -4,6 +4,10 @@ All notable changes to SpecTrail will be documented here.
 
 ## Unreleased
 
+### Fixed
+
+- P0 first-execution fixes from a discarded Todo CLI pilot (issue #4): validator placeholder check is case-sensitive for `TODO` so "Todo" and CLI syntax such as `"<title>"` no longer block specs, and approved specs report every placeholder in one run; validator default paths work in a copied template project and nested layouts, with a clear error instead of a traceback; `template/` is now self-contained (workflow, compliance, validator, review templates, CI examples, `CHANGELOG.md`, `SPECTRAIL_VERSION` origin record) with drift checks against upstream copies; CI examples pin GitHub Actions by SHA with install instructions; a first-execution smoke test copies the template, fills minimal fields, and validates draft and approved specs with the default command.
+
 ### Added
 
 - MIT licence (`LICENSE`, copyright Matteo Bisi) and public open-source release of the repository (2026-12-29), with README badge banner and private vulnerability reporting route in `SECURITY.md`.

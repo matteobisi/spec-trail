@@ -1,0 +1,25 @@
+# Example GitLab CI snippet for SpecTrail.
+#
+# To install it in your project, copy the job below into your
+# .gitlab-ci.yml, or include this file from it, and adjust the image and
+# stages to match your runner policy. Until the job is in the pipeline
+# configuration your project actually runs, CI is not active.
+#
+# The image is pinned to an exact Python patch release. For a stronger
+# guarantee, pin it by digest as well, for example
+# python:3.12.16-slim@sha256:<digest>, taking the digest from your
+# registry or runner policy, and update tag and digest together.
+
+spectrail-validate:
+  image: python:3.12.16-slim
+  stage: test
+  script:
+    - python3 tools/validate_specs.py
+    # In a copied template project there is no tests/ or examples/pilot
+    # directory yet. Replace these two lines with your own test command,
+    # recorded in AGENTS.md, once your project has tests.
+    - python3 -m unittest discover -s tests -v
+    - python3 -m unittest discover -s examples/pilot-cert-expiry/tests -v
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'

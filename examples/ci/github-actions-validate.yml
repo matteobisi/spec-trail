@@ -1,3 +1,17 @@
+# Example GitHub Actions workflow for SpecTrail.
+#
+# To install it in your project, copy this file to
+# .github/workflows/validate.yml and commit it. Writing under
+# .github/workflows/ can require a permission beyond ordinary file writes
+# (for example a GitHub App or token without workflow scope will be
+# rejected), so a maintainer with that permission may need to make the
+# copy. Until the file is confirmed in .github/workflows/, CI is not
+# active, however good this example looks.
+#
+# Actions are pinned by full commit SHA, with the release in the comment,
+# so a moved tag cannot change what runs. Update the SHA and the comment
+# together when you upgrade.
+
 name: Validate
 
 on:
@@ -12,16 +26,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
       - name: Validate specs
         run: python3 tools/validate_specs.py
 
+      # In a copied template project there is no tests/ or examples/pilot
+      # directory yet. Replace these two steps with your own test command,
+      # recorded in AGENTS.md, once your project has tests.
       - name: Run validator tests
         run: python3 -m unittest discover -s tests -v
 

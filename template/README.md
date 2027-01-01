@@ -23,8 +23,20 @@ Read:
 - [`AGENTS.md`](AGENTS.md) for coding-agent instructions.
 - [`CONSTITUTION.md`](CONSTITUTION.md) for project principles.
 - [`CONTEXT.md`](CONTEXT.md) for domain and system boundary.
+- [`docs/workflow.md`](docs/workflow.md) for risk tiers, gates, and roles.
+- [`docs/compliance.md`](docs/compliance.md) for EU regulatory references and applicability limits.
 - [`docs/specs/README.md`](docs/specs/README.md) before writing a spec.
 - [`docs/adr/README.md`](docs/adr/README.md) before recording a hard-to-reverse decision.
+- [`SPECTRAIL_VERSION`](SPECTRAIL_VERSION) for the SpecTrail origin of this template. Record the commit or tag you copied from.
+- [`CHANGELOG.md`](CHANGELOG.md) for notable changes.
+
+Validate specs with the included validator, from any directory:
+
+```bash
+python3 tools/validate_specs.py
+```
+
+CI examples live in `examples/ci/`. Copy the GitHub Actions example to `.github/workflows/validate.yml` or the GitLab job into `.gitlab-ci.yml` to activate CI; the examples explain the permissions that copy can require.
 
 ## Owners
 
