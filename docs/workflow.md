@@ -155,3 +155,7 @@ python3 tools/validate_specs.py
 ```
 
 It checks accountable humans, status and risk values, dates, required sections, approver rules, and placeholder text in approved or implemented specs. It cannot check whether the spec is wise. That remains the approver's job.
+
+With no arguments, the validator checks `docs/specs` and `examples` under the project root that contains `tools/validate_specs.py`, each only when it exists. Defaults therefore follow the validator, not the current directory, which keeps the command working in a copied template project and in a project nested inside a monorepo. Explicit paths resolve from the current directory. A fresh copied template with no specs yet passes with zero spec files; an explicit path with no specs still fails, so a wrong path is not silent.
+
+Placeholder markers are explicit template leftovers: `TODO`, `TBD` outside the fields that allow it, `{{...}}`, and `<placeholder ...>`. `TODO` is case-sensitive, so ordinary words such as "Todo" and CLI syntax such as `"<title>"` never block a spec. Approved and implemented specs report every placeholder in one run.

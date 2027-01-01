@@ -49,7 +49,7 @@ Rules enforced by [`tools/validate_specs.py`](../../tools/validate_specs.py):
 
 - `owner` and `developer` must be named humans, not placeholders.
 - `approver` may be `TBD` only while the spec is a draft.
-- Approved and implemented specs need a named approver and no placeholder text.
+- Approved and implemented specs need a named approver and no placeholder text. Placeholder markers are `TODO` (case-sensitive, so "Todo" is an ordinary word), `TBD` outside allowed fields, `{{...}}`, and `<placeholder ...>`; CLI syntax such as `"<title>"` is not a placeholder. Every placeholder is reported in one run.
 - High-risk approved or implemented specs need an approver different from owner and developer.
 - Status must be `draft`, `approved`, `implemented`, `superseded`, or `rejected`.
 - Risk must be `low`, `medium`, or `high`.

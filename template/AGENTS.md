@@ -6,7 +6,8 @@ Operational instructions for any coding agent working on {{PROJECT_NAME}}.
 
 1. [`CONSTITUTION.md`](CONSTITUTION.md)
 2. [`CONTEXT.md`](CONTEXT.md)
-3. The relevant spec in `docs/specs/` and any linked ADR
+3. [`docs/workflow.md`](docs/workflow.md) and, for regulated changes, [`docs/compliance.md`](docs/compliance.md)
+4. The relevant spec in `docs/specs/` and any linked ADR
 
 ## Commands
 
@@ -14,7 +15,7 @@ Operational instructions for any coding agent working on {{PROJECT_NAME}}.
 {{INSTALL_COMMAND}}
 {{TEST_COMMAND}}
 {{LINT_OR_TYPECHECK_COMMAND}}
-{{VALIDATE_SPECS_COMMAND}}
+python3 tools/validate_specs.py
 ```
 
 ## Rules

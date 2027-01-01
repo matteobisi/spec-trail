@@ -49,19 +49,22 @@ SpecTrail helps produce evidence. It does not replace legal review, risk managem
 
 ## Quick start in 15 minutes
 
-1. Copy the [`template/`](template/) directory into a new repository.
-2. Replace every `{{PLACEHOLDER}}` in `README.md`, `AGENTS.md`, `CONSTITUTION.md`, `CONTEXT.md`, and `SECURITY.md`.
-3. Keep the constitution to one page. Delete principles your team will not enforce.
-4. Fill in `CONTEXT.md` with the system boundary, users, data, and external dependencies.
-5. For the first significant change, copy `docs/specs/_template.md` to `docs/specs/0001-short-name.md`.
-6. Name the owner and developer. Get a human approver before implementation when the risk tier requires it.
-7. Validate the specs:
+1. Copy the [`template/`](template/) directory into a new repository. It is self-contained: foundational files, workflow and compliance guidance, spec and ADR templates, the validator in `tools/`, review templates, CI examples, and `CHANGELOG.md`. Nothing else needs copying.
+2. Record the commit or tag you copied from in `SPECTRAIL_VERSION`, so later updates can be diffed against upstream.
+3. Replace every `{{PLACEHOLDER}}` in `README.md`, `AGENTS.md`, `CONSTITUTION.md`, `CONTEXT.md`, and `SECURITY.md`.
+4. Keep the constitution to one page. Delete principles your team will not enforce.
+5. Fill in `CONTEXT.md` with the system boundary, users, data, and external dependencies.
+6. For the first significant change, copy `docs/specs/_template.md` to `docs/specs/0001-short-name.md`.
+7. Name the owner and developer. Get a human approver before implementation when the risk tier requires it.
+8. Validate the specs:
 
    ```bash
    python3 tools/validate_specs.py
    ```
 
-   In a copied project, include the validator from this repository or run the same checks in your existing CI.
+   With no arguments the validator checks `docs/specs` and `examples` under the project root that contains `tools/validate_specs.py`, each only when it exists, so it works in a copied template project and from any directory, including a project nested in a monorepo. Pass explicit paths to validate somewhere else; explicit paths resolve from the current directory. A fresh copy with no specs yet passes with zero spec files.
+
+9. Optionally install CI from `examples/ci/`: copy the GitHub Actions example to `.github/workflows/validate.yml`, or the GitLab job into `.gitlab-ci.yml`. The examples explain the permissions that copy can require. Until the file is in place, CI is not active.
 
 For an existing codebase, read [Adopting SpecTrail in existing projects](docs/adopting-in-existing-projects.md). Do not reconstruct the history of the whole system. Start with the next change.
 
@@ -91,7 +94,9 @@ A normal spec should fit in one or two pages. If it is much longer, split the ch
 | [`template/`](template/) | Copyable skeleton for a new project |
 | [`tools/validate_specs.py`](tools/validate_specs.py) | Dependency-free spec validator |
 | [`examples/pilot-cert-expiry/`](examples/pilot-cert-expiry/) | Small pilot project used to test the method |
+| [`examples/ci/github-actions-validate.yml`](examples/ci/github-actions-validate.yml) | GitHub Actions CI example, actions pinned by SHA |
 | [`examples/ci/gitlab-ci.yml`](examples/ci/gitlab-ci.yml) | GitLab CI example |
+| [`tests/`](tests/) | Validator tests, template drift checks, and first-execution smoke test |
 
 GitHub and GitLab review templates are included under `.github/` and `.gitlab/`. They are adapters around the same neutral core, not separate workflows.
 

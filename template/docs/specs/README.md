@@ -14,4 +14,13 @@ Copy [`_template.md`](_template.md) and name the file with a four-digit sequence
 
 A normal spec should fit in one or two pages. Owner and developer must be named humans. Approver may be `TBD` only in draft. Approved and implemented specs need a named approver and no placeholders. High-risk approval must be independent from owner and developer.
 
-Validate specs with the project command recorded in [`../../AGENTS.md`](../../AGENTS.md).
+See the [workflow](../workflow.md) for risk tiers and gates. Validate specs
+with the included validator, from any directory:
+
+```bash
+python3 tools/validate_specs.py
+```
+
+Placeholder markers are `TODO` (case-sensitive, so "Todo" is an ordinary
+word), `TBD` outside allowed fields, `{{...}}`, and `<placeholder ...>`.
+CLI syntax such as `"<title>"` is not a placeholder.

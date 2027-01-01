@@ -45,7 +45,6 @@ EXCLUDED_FILENAMES = {"readme.md", "_template.md", "template.md", "0000-template
 PLACEHOLDER_VALUES = {
     "",
     "tbd",
-    "todo",
     "xxx",
     "name",
     "name surname",
@@ -56,12 +55,17 @@ PLACEHOLDER_VALUES = {
     "unknown",
     "none assigned",
 }
+# Placeholder markers are explicit template leftovers. TODO and XXX are
+# case-sensitive on purpose: "Todo" and "todo" are ordinary words, including
+# product names, and must never block a spec. Ordinary CLI argument syntax
+# such as "<title>" is not a placeholder either; only an explicit
+# "<placeholder ...>" marker is.
 PLACEHOLDER_PATTERNS = (
     re.compile(r"\{\{[^}]+\}\}"),
     re.compile(r"\bTBD\b", re.IGNORECASE),
-    re.compile(r"\bTODO\b", re.IGNORECASE),
-    re.compile(r"\bXXX\b", re.IGNORECASE),
-    re.compile(r"<\s*(?:placeholder|name|owner|developer|approver|title)[^>]*>", re.IGNORECASE),
+    re.compile(r"\bTODO\b"),
+    re.compile(r"\bXXX\b"),
+    re.compile(r"<\s*placeholder\b[^>]*>", re.IGNORECASE),
 )
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?", re.DOTALL)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -186,14 +190,19 @@ def validate_document(document: SpecDocument) -> list[str]:
             errors.append(f"{path}: missing required section: ## {section}")
 
     if status in {"approved", "implemented"}:
-        for pattern in PLACEHOLDER_PATTERNS:
-            match = pattern.search(document.text)
-            if match:
-                errors.append(
-                    f"{path}: placeholder {match.group(0)!r} is not allowed "
-                    f"when status is {status}"
-                )
-                break
+        # Report every placeholder in one run. Stopping at the first match
+        # hides the rest until the next approval attempt.
+        matches = [
+            match
+            for pattern in PLACEHOLDER_PATTERNS
+            for match in pattern.finditer(document.text)
+        ]
+        for match in sorted(matches, key=lambda m: (m.start(), m.group(0))):
+            line = document.text.count("\n", 0, match.start()) + 1
+            errors.append(
+                f"{path}:{line}: placeholder {match.group(0)!r} is not allowed "
+                f"when status is {status}"
+            )
 
     return errors
 
@@ -223,15 +232,34 @@ def discover_files(paths: Iterable[Path]) -> tuple[list[Path], list[str]]:
     return sorted(files), errors
 
 
-def default_paths() -> list[Path]:
-    repo_root = Path(__file__).resolve().parents[1]
-    return [repo_root / "docs" / "specs", repo_root / "examples"]
+def default_paths(project_root: Path | None = None) -> list[Path]:
+    """Default spec locations, relative to the project that owns the validator.
+
+    The validator lives in ``tools/`` at the project root, whether that root
+    is this repository or a copied template project, possibly nested inside a
+    monorepo. Defaults are therefore resolved from the validator location,
+    not from the current working directory: run the command from anywhere,
+    or pass explicit paths (resolved from the current directory) to validate
+    somewhere else. ``docs/specs`` is included when it exists, ``examples``
+    only when it exists, so a copied template without examples still works.
+    """
+    root = project_root if project_root is not None else Path(__file__).resolve().parents[1]
+    return [
+        candidate
+        for candidate in (root / "docs" / "specs", root / "examples")
+        if candidate.is_dir()
+    ]
 
 
-def validate_paths(paths: Iterable[Path]) -> tuple[int, list[str]]:
+def validate_paths(
+    paths: Iterable[Path], *, allow_empty: bool = False
+) -> tuple[int, list[str]]:
     files, errors = discover_files(paths)
-    if not files and not errors:
-        errors.append("No spec files found. Pass a spec file or a directory containing specs.")
+    if not files and not errors and not allow_empty:
+        errors.append(
+            "No spec files found. Pass a spec file or a directory containing "
+            "specs, or run from a project root that contains docs/specs."
+        )
 
     for path in files:
         try:
@@ -255,12 +283,33 @@ def main(argv: list[str] | None = None) -> int:
         "paths",
         nargs="*",
         type=Path,
-        help="Spec files or directories to validate. Defaults to docs/specs and examples.",
+        help=(
+            "Spec files or directories to validate, resolved from the current "
+            "directory. With no paths, defaults to docs/specs and examples "
+            "under the project root that contains this validator "
+            "(tools/validate_specs.py), each included only when it exists, "
+            "so the command works from any directory and in a copied "
+            "template project nested in a monorepo."
+        ),
     )
     args = parser.parse_args(argv)
 
-    paths = args.paths if args.paths else default_paths()
-    count, errors = validate_paths(paths)
+    if args.paths:
+        count, errors = validate_paths(args.paths)
+    else:
+        paths = default_paths()
+        if not paths:
+            print(
+                "ERROR: no default spec directories found: neither docs/specs "
+                "nor examples exists under the project root containing this "
+                "validator. Copy the template so tools/validate_specs.py sits "
+                "at the project root, or pass a spec file or directory.",
+                file=sys.stderr,
+            )
+            return 1
+        # A fresh copied template has no specs yet; that is a pass, not an
+        # error. Explicit paths stay strict so a wrong path still fails.
+        count, errors = validate_paths(paths, allow_empty=True)
 
     if errors:
         for error in errors:
