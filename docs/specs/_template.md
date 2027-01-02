@@ -54,6 +54,13 @@ Tests, checks, review evidence, and links that will prove the acceptance criteri
 
 How the change ships, how it is observed, and how it is reversed or recovered.
 
+## Assumptions and decisions
+
+Defaults accepted without discussion, for example skipped guided-interview
+questions, each with who can overturn it. Delete the section if empty.
+
+- {{ASSUMPTION_AND_WHO_CAN_OVERTURN_IT}}
+
 ## Open questions
 
 - {{QUESTION_OWNER_AND_DATE}}

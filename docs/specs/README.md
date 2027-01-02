@@ -13,7 +13,7 @@ Use a four-digit sequence and a short kebab-case title:
 0002-require-hardware-backed-admin-keys.md
 ```
 
-Copy [`_template.md`](_template.md) to start.
+Copy [`_template.md`](_template.md) to start, or tell a coding agent to follow [`../../prompts/new-feature.md`](../../prompts/new-feature.md): it interviews briefly, drafts the spec, and stops at the approval gate.
 
 ## Reading budget
 

@@ -22,7 +22,8 @@ Copy or adapt:
 - `CONSTITUTION.md`, edited down to principles the team will enforce;
 - `CONTEXT.md` with system boundary, users, data classification, and main dependencies;
 - `SECURITY.md` with the real private reporting route;
-- pull or merge request template with owner, risk, AI disclosure, evidence, and rollback fields.
+- pull or merge request template with owner, risk, AI disclosure, evidence, and rollback fields;
+- `prompts/new-feature.md` from the template, so an agent can guide the pilot change. Skip `01-project-initialization`: it is for new projects, and a brownfield repository already has answers it would ask for.
 
 Do not copy placeholders into a real repository and leave them there. Either fill them in or delete the section.
 
@@ -35,7 +36,7 @@ Pick a real change that is:
 - visible to reviewers and stakeholders;
 - representative of normal work.
 
-Write one spec. Name owner, developer, and approver. Keep it to one or two pages.
+Write one spec, by hand or by telling an agent to follow `prompts/new-feature.md`. Name owner, developer, and approver. Keep it to one or two pages.
 
 ### Days 4 to 5: run the gate
 

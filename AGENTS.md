@@ -9,6 +9,10 @@ Operational instructions for any coding agent working in this repository.
 3. [`docs/workflow.md`](docs/workflow.md)
 4. The relevant spec in `docs/specs/` or `examples/`, and any linked ADR
 
+## Guided playbooks
+
+When a human asks you to initialize a project from the template, follow [`prompts/01-project-initialization.md`](prompts/01-project-initialization.md). When they ask for a new feature or significant change, follow [`prompts/new-feature.md`](prompts/new-feature.md). The playbooks are plain Markdown for any agent; a tool-specific command mapped to one of them means that playbook and nothing more. Interview briefly, record skipped answers as assumptions, and stop at the human approval gate.
+
 ## Rules
 
 - A named human is accountable for every change. AI assistance must be disclosed in the spec or review request.

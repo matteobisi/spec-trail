@@ -37,6 +37,12 @@ VERBATIM_COPIES = (
         "template/examples/ci/github-actions-validate.yml",
     ),
     ("examples/ci/gitlab-ci.yml", "template/examples/ci/gitlab-ci.yml"),
+    ("prompts/README.md", "template/prompts/README.md"),
+    (
+        "prompts/01-project-initialization.md",
+        "template/prompts/01-project-initialization.md",
+    ),
+    ("prompts/new-feature.md", "template/prompts/new-feature.md"),
 )
 
 REQUIRED_TEMPLATE_PATHS = (
@@ -58,6 +64,9 @@ REQUIRED_TEMPLATE_PATHS = (
     ".gitlab/merge_request_templates/Default.md",
     "examples/ci/github-actions-validate.yml",
     "examples/ci/gitlab-ci.yml",
+    "prompts/README.md",
+    "prompts/01-project-initialization.md",
+    "prompts/new-feature.md",
 )
 
 SPEC_BODY = """# Spec: Todo CLI deadlines
@@ -138,6 +147,35 @@ class TemplateSyncTest(unittest.TestCase):
                 (REPO_ROOT / copied).read_bytes(),
                 f"{copied} drifted from {upstream}; update both in one review",
             )
+
+    def test_guided_playbooks_keep_human_gates(self):
+        init = (TEMPLATE / "prompts" / "01-project-initialization.md").read_text(
+            encoding="utf-8"
+        )
+        feature = (TEMPLATE / "prompts" / "new-feature.md").read_text(
+            encoding="utf-8"
+        )
+        # Invocation is plain language, no vendor command system required.
+        self.assertIn("prompts/01-project-initialization.md", init)
+        self.assertIn("prompts/new-feature.md", feature)
+        # Both stop at a human approval gate and never self-approve.
+        for text in (init, feature):
+            self.assertIn("approval gate", text)
+            self.assertIn("never", text.casefold())
+        self.assertIn("Stop at the gate", init)
+        self.assertIn("Stop at the gate", feature)
+        # Anti-questionnaire rules and recorded assumptions survive edits.
+        self.assertIn("One question at a time", init)
+        self.assertIn("assumption", init.casefold())
+        self.assertIn("assumption", feature.casefold())
+
+    def test_version_references_agree(self):
+        version = (TEMPLATE / "SPECTRAIL_VERSION").read_text(encoding="utf-8")
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("early v0.3 (unreleased)", version)
+        self.assertIn("early, v0.3, not yet released", readme)
+        self.assertIn("Added in v0.3", changelog)
 
     def test_github_actions_example_pins_actions_by_sha(self):
         text = (REPO_ROOT / "examples/ci/github-actions-validate.yml").read_text(

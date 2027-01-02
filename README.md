@@ -11,7 +11,7 @@ SpecTrail is a lightweight, vendor-neutral template for spec-driven development 
 
 Its regulatory references are European Union law. SpecTrail helps teams produce the engineering evidence those obligations call for. It does not make a project, product, or organisation compliant, and it does not replace legal, risk, or security review.
 
-It is not another framework and it does not require a specific AI agent, IDE, hosting platform, or slash-command system. The core is Git, Markdown, named human accountability, and evidence that a reviewer can actually read.
+It is not another framework and it does not require a specific AI agent, IDE, hosting platform, or slash-command system. The core is Git, Markdown, named human accountability, and evidence that a reviewer can actually read. Two guided playbooks in [`prompts/`](prompts/) let any coding agent interview the human and do the paperwork, so nobody has to drive the process by hand.
 
 ## The problem
 
@@ -49,14 +49,12 @@ SpecTrail helps produce evidence. It does not replace legal review, risk managem
 
 ## Quick start in 15 minutes
 
-1. Copy the [`template/`](template/) directory into a new repository. It is self-contained: foundational files, workflow and compliance guidance, spec and ADR templates, the validator in `tools/`, review templates, CI examples, and `CHANGELOG.md`. Nothing else needs copying.
-2. Record the commit or tag you copied from in `SPECTRAIL_VERSION`, so later updates can be diffed against upstream.
-3. Replace every `{{PLACEHOLDER}}` in `README.md`, `AGENTS.md`, `CONSTITUTION.md`, `CONTEXT.md`, and `SECURITY.md`.
-4. Keep the constitution to one page. Delete principles your team will not enforce.
-5. Fill in `CONTEXT.md` with the system boundary, users, data, and external dependencies.
-6. For the first significant change, copy `docs/specs/_template.md` to `docs/specs/0001-short-name.md`.
-7. Name the owner and developer. Get a human approver before implementation when the risk tier requires it.
-8. Validate the specs:
+### Guided path, recommended
+
+1. Copy the [`template/`](template/) directory into a new repository and rename it to your project. It is self-contained: foundational files, guided playbooks in `prompts/`, workflow and compliance guidance, spec and ADR templates, the validator in `tools/`, review templates, CI examples, and `CHANGELOG.md`. Nothing else needs copying.
+2. Tell any coding agent: "Follow `prompts/01-project-initialization.md` and guide me." It reads the repository first, asks six to eight short questions with proposed defaults, fills in the foundational files, drafts the first spec, and stops at the human approval gate. Skipped questions become recorded assumptions, and an interrupted session resumes from the files.
+3. Read the draft spec. A named human approves, rejects, or requests changes. Implementation starts only after approval, for example by telling the agent: "Follow `prompts/new-feature.md`."
+4. Validate the specs at any point:
 
    ```bash
    python3 tools/validate_specs.py
@@ -64,7 +62,21 @@ SpecTrail helps produce evidence. It does not replace legal review, risk managem
 
    With no arguments the validator checks `docs/specs` and `examples` under the project root that contains `tools/validate_specs.py`, each only when it exists, so it works in a copied template project and from any directory, including a project nested in a monorepo. Pass explicit paths to validate somewhere else; explicit paths resolve from the current directory. A fresh copy with no specs yet passes with zero spec files.
 
-9. Optionally install CI from `examples/ci/`: copy the GitHub Actions example to `.github/workflows/validate.yml`, or the GitLab job into `.gitlab-ci.yml`. The examples explain the permissions that copy can require. Until the file is in place, CI is not active.
+5. Optionally install CI from `examples/ci/`: copy the GitHub Actions example to `.github/workflows/validate.yml`, or the GitLab job into `.gitlab-ci.yml`. The examples explain the permissions that copy can require. Until the file is in place, CI is not active.
+
+The playbooks are plain Markdown and need no slash-command system. If your tool supports custom commands, map one to each playbook file in that tool's own configuration; the mapping is a thin adapter outside the core, and the playbook stays the source of truth when you change tools. See [`prompts/README.md`](prompts/README.md).
+
+### Manual path
+
+Prefer no agent interview? The same result by hand:
+
+1. Record the commit or tag you copied from in `SPECTRAIL_VERSION`, so later updates can be diffed against upstream.
+2. Replace every `{{PLACEHOLDER}}` in `README.md`, `AGENTS.md`, `CONSTITUTION.md`, `CONTEXT.md`, and `SECURITY.md`.
+3. Keep the constitution to one page. Delete principles your team will not enforce.
+4. Fill in `CONTEXT.md` with the system boundary, users, data, and external dependencies.
+5. For the first significant change, copy `docs/specs/_template.md` to `docs/specs/0001-short-name.md`.
+6. Name the owner and developer. Get a human approver before implementation when the risk tier requires it.
+7. Validate with `python3 tools/validate_specs.py`.
 
 For an existing codebase, read [Adopting SpecTrail in existing projects](docs/adopting-in-existing-projects.md). Do not reconstruct the history of the whole system. Start with the next change.
 
@@ -91,6 +103,7 @@ A normal spec should fit in one or two pages. If it is much longer, split the ch
 | [`docs/adopting-in-existing-projects.md`](docs/adopting-in-existing-projects.md) | Incremental brownfield adoption |
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records |
 | [`docs/specs/`](docs/specs/) | Spec template and guidance |
+| [`prompts/`](prompts/) | Guided playbooks: `01-project-initialization` and `new-feature`, plain Markdown for any agent |
 | [`template/`](template/) | Copyable skeleton for a new project |
 | [`tools/validate_specs.py`](tools/validate_specs.py) | Dependency-free spec validator |
 | [`examples/pilot-cert-expiry/`](examples/pilot-cert-expiry/) | Small pilot project used to test the method |
@@ -106,7 +119,7 @@ GitHub and GitLab review templates are included under `.github/` and `.gitlab/`.
 
 ## Status and licence
 
-Status: **early, v0.2, not yet released**. The project is public and open source, and the template is still being tried and refined, so expect changes.
+Status: **early, v0.3, not yet released**. The project is public and open source, and the template is still being tried and refined, so expect changes.
 
 SpecTrail is released under the [MIT Licence](LICENSE).
 

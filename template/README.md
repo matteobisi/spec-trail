@@ -10,6 +10,10 @@
 {{TEST_COMMAND}}
 ```
 
+## First setup
+
+Tell any coding agent: "Follow `prompts/01-project-initialization.md` and guide me." It asks a few short questions, fills in the foundational files, drafts the first spec, and stops for human approval. For each later significant change, say: "Follow `prompts/new-feature.md`." No slash-command system is required; see [`prompts/README.md`](prompts/README.md).
+
 ## How we work
 
 This project uses a lightweight spec-driven workflow:
@@ -27,6 +31,7 @@ Read:
 - [`docs/compliance.md`](docs/compliance.md) for EU regulatory references and applicability limits.
 - [`docs/specs/README.md`](docs/specs/README.md) before writing a spec.
 - [`docs/adr/README.md`](docs/adr/README.md) before recording a hard-to-reverse decision.
+- [`prompts/`](prompts/) for the guided initialization and new-feature playbooks.
 - [`SPECTRAIL_VERSION`](SPECTRAIL_VERSION) for the SpecTrail origin of this template. Record the commit or tag you copied from.
 - [`CHANGELOG.md`](CHANGELOG.md) for notable changes.
 
