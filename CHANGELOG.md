@@ -4,6 +4,10 @@ All notable changes to SpecTrail will be documented here.
 
 ## Unreleased
 
+### Added in v0.3
+
+- Guided playbooks (2027-01-02): `prompts/01-project-initialization.md` interviews the human after copying the template, fills in the foundational files, drafts the first spec, and stops at the human approval gate; `prompts/new-feature.md` implements an approved spec with evidence, or drafts a new spec from a short interview and stops at the gate. Plain Markdown for any agent, no slash-command system required; tool-specific command mappings are adapters outside the core. Interview rules cap questions at six to eight with proposed defaults, record skipped answers as assumptions, and resume from the files after interruption. Playbooks ship in `template/prompts/` as verbatim copies with drift checks, and the spec template gained an "Assumptions and decisions" section. Version bumped to early v0.3, still unreleased; no tag or release published.
+
 ### Fixed
 
 - P0 first-execution fixes from a discarded Todo CLI pilot (issue #4): validator placeholder check is case-sensitive for `TODO` so "Todo" and CLI syntax such as `"<title>"` no longer block specs, and approved specs report every placeholder in one run; validator default paths work in a copied template project and nested layouts, with a clear error instead of a traceback; `template/` is now self-contained (workflow, compliance, validator, review templates, CI examples, `CHANGELOG.md`, `SPECTRAIL_VERSION` origin record) with drift checks against upstream copies; CI examples pin GitHub Actions by SHA with install instructions; a first-execution smoke test copies the template, fills minimal fields, and validates draft and approved specs with the default command.

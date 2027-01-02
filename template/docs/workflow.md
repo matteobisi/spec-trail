@@ -2,6 +2,15 @@
 
 SpecTrail keeps the process small enough to use and strict enough to audit. The unit of work is a bounded change, preferably a vertical slice that delivers usable behaviour end to end.
 
+## Guided playbooks
+
+Two playbooks in [`../prompts/`](../prompts/) let a coding agent drive the paperwork so the human does not have to:
+
+- [`01-project-initialization`](../prompts/01-project-initialization.md): once, after copying the template. The agent interviews the human with short questions and proposed defaults, fills in the foundational files, drafts the first spec, and stops at the approval gate.
+- [`new-feature`](../prompts/new-feature.md): for each later significant change. With an approved spec, the agent verifies the gate, implements, and prepares evidence for review. Without one, it interviews briefly, drafts the spec, and stops at the approval gate.
+
+The playbooks are plain Markdown, invoked in plain language with any agent. A tool-specific slash command may point at a playbook file, but the mapping is an adapter outside the core and the playbook is the source of truth. Guided or manual, the gates below are identical: the agent drafts and checks, a named human approves, and implementation starts only after the gate for the risk tier has passed. Skipped interview questions become recorded assumptions, never silent defaults.
+
 ## Roles
 
 | Role | Responsibility |

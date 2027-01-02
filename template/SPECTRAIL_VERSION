@@ -2,7 +2,7 @@
 # Fill in the commit or tag you copied from, so updates can be diffed
 # against upstream instead of guessed. Example:
 #   origin_commit: 0fae9c26c29b6d53ba85987d23a7cff391b3161f
-spectrail_version: early v0.2 (unreleased)
+spectrail_version: early v0.3 (unreleased)
 origin_repository: https://github.com/matteobisi/spec-trail
 origin_commit: {{SPECTRAIL_ORIGIN_COMMIT}}
 copied_on: {{YYYY-MM-DD}}

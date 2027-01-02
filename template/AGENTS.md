@@ -9,6 +9,10 @@ Operational instructions for any coding agent working on {{PROJECT_NAME}}.
 3. [`docs/workflow.md`](docs/workflow.md) and, for regulated changes, [`docs/compliance.md`](docs/compliance.md)
 4. The relevant spec in `docs/specs/` and any linked ADR
 
+## Guided playbooks
+
+First setup after copying this template: follow [`prompts/01-project-initialization.md`](prompts/01-project-initialization.md) and interview the human instead of leaving placeholders for them to find. Each later significant change: follow [`prompts/new-feature.md`](prompts/new-feature.md). The playbooks are plain Markdown for any agent; a tool-specific command mapped to one of them means that playbook and nothing more. Stop at the human approval gate before implementation.
+
 ## Commands
 
 ```bash

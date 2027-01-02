@@ -6,7 +6,7 @@ A spec records one significant change: why it is needed, scope and non-scope, na
 - Medium risk: one short spec approved before implementation.
 - High risk: spec, security and risk analysis, ADR when needed, independent approver, second reviewer, verification, and rollback.
 
-Copy [`_template.md`](_template.md) and name the file with a four-digit sequence:
+Copy [`_template.md`](_template.md) and name the file with a four-digit sequence, or tell a coding agent to follow [`../../prompts/new-feature.md`](../../prompts/new-feature.md) and draft it from a short interview:
 
 ```text
 0001-short-change-name.md
